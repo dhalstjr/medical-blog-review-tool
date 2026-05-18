@@ -1,0 +1,5 @@
+medical-blog-tool/.env.local
+medical-blog-tool/data/
+medical-blog-tool/static/uploads/
+**/__pycache__/
+*.pyc

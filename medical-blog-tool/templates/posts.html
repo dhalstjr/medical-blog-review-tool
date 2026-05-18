@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>저장 글 목록</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>저장 글 목록</h1>
+      <p>{{ notice_1 }} {{ notice_2 }}</p>
+    </div>
+    <a class="nav-link" href="/">새 글 작성</a>
+  </header>
+  <main class="panel list">
+    {% if posts %}
+      {% for post in posts %}
+      <a class="post-row" href="/posts/{{ post.id }}">
+        <strong>{{ post.title }}</strong>
+        <span>{{ post.topic or "주제 없음" }} · {{ post.updated_at }}</span>
+        <em>{{ post.status }}</em>
+      </a>
+      {% endfor %}
+    {% else %}
+      <p>저장된 글이 없습니다.</p>
+    {% endif %}
+  </main>
+</body>
+</html>
